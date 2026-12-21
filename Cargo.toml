@@ -1,0 +1,68 @@
+[package]
+name = "veilcage"
+version = "0.1.0"
+edition = "2021"
+description = "Shadow Secret Sandbox for AI Coding Agents & Untrusted Code — inject format-preserving shadow credentials, swap in-flight only for allowlisted hosts, reverse-scrub responses, and kill-switch exfiltration attempts in <1ms."
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["security", "sandbox", "ai-agents", "secrets", "proxy"]
+categories = ["command-line-utilities", "network-programming", "cryptography"]
+
+[[bin]]
+name = "veilcage"
+path = "src/main.rs"
+
+[dependencies]
+# Async & HTTP/HTTPS MITM proxy
+tokio = { version = "1", features = ["full"] }
+hyper = { version = "1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+http-body-util = "0.1"
+bytes = "1"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-pemfile = "2"
+webpki-roots = "0.26"
+rcgen = { version = "0.13", default-features = false, features = ["ring", "pem"] }
+dashmap = "6"
+time = "0.3"
+
+# Cryptography & Encrypted Vault
+ring = "0.17"
+chacha20poly1305 = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+zeroize = { version = "1", features = ["derive"] }
+
+# Canary encoding detection & parsing
+base64 = "0.22"
+hex = "0.4"
+percent-encoding = "2"
+
+# CLI, Config, Serialization
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1"
+dirs = "5"
+tempfile = "3"
+
+# Live TUI Flight Recorder
+ratatui = "0.29"
+crossterm = "0.28"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_Security",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }

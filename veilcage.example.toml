@@ -1,0 +1,30 @@
+# VeilCage Configuration Example
+# Place this file as `veilcage.toml` in your project root.
+
+[proxy]
+# Local bind address ("127.0.0.1:0" picks a free ephemeral port automatically)
+bind_addr = "127.0.0.1:0"
+# Action when a shadow secret attempts to leave toward an unauthorized host:
+#   "kill"  -> Block request (403) AND immediately terminate the entire child process tree
+#   "block" -> Block request (403) and alert, keeping the process alive
+exfil_action = "kill"
+# Scrub real secrets if an authorized upstream server echoes them back in response headers/body
+reverse_scrub = true
+# Write structured JSONL forensic audit events to this path (optional)
+# audit_log = ".veilcage-audit.jsonl"
+
+[secrets.OPENAI_API_KEY]
+provider = "openai"
+allow_hosts = ["api.openai.com"]
+
+[secrets.ANTHROPIC_API_KEY]
+provider = "anthropic"
+allow_hosts = ["api.anthropic.com"]
+
+[secrets.GITHUB_TOKEN]
+provider = "github"
+allow_hosts = ["api.github.com", "github.com", "uploads.github.com"]
+
+[secrets.STRIPE_SECRET_KEY]
+provider = "stripe"
+allow_hosts = ["api.stripe.com"]
