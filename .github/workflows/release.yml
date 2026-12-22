@@ -10,23 +10,23 @@ permissions:
 
 jobs:
   build:
-    name: Build Release (${{ matrix.target }})
+    name: Build Release (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
+          - label: linux-x86_64
+            os: ubuntu-latest
+            targets: x86_64-unknown-linux-gnu
             ext: ""
-          - os: macos-latest
-            target: aarch64-apple-darwin
+          - label: macos-universal
+            os: macos-latest
+            targets: aarch64-apple-darwin x86_64-apple-darwin
             ext: ""
-          - os: macos-latest
-            target: x86_64-apple-darwin
-            ext: ""
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
+          - label: windows-x86_64
+            os: windows-latest
+            targets: x86_64-pc-windows-msvc
             ext: ".exe"
 
     steps:
@@ -35,25 +35,25 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.targets }}
 
       - uses: Swatinem/rust-cache@v2
 
-      - name: Build release binary
-        run: cargo build --release --target ${{ matrix.target }}
-
-      - name: Package artifact
+      - name: Build and package release binaries
         shell: bash
         run: |
           mkdir -p dist
-          BIN="target/${{ matrix.target }}/release/veilcage${{ matrix.ext }}"
-          if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            7z a "dist/veilcage-${{ github.ref_name }}-${{ matrix.target }}.zip" "$BIN" README.md LICENSE
-          else
-            tar -czf "dist/veilcage-${{ github.ref_name }}-${{ matrix.target }}.tar.gz" -C "target/${{ matrix.target }}/release" veilcage -C "$GITHUB_WORKSPACE" README.md LICENSE
-          fi
+          for TARGET in ${{ matrix.targets }}; do
+            cargo build --release --target "$TARGET"
+            BIN="target/$TARGET/release/veilcage${{ matrix.ext }}"
+            if [ "${{ matrix.os }}" = "windows-latest" ]; then
+              7z a "dist/veilcage-${{ github.ref_name }}-$TARGET.zip" "$BIN" README.md LICENSE
+            else
+              tar -czf "dist/veilcage-${{ github.ref_name }}-$TARGET.tar.gz" -C "target/$TARGET/release" veilcage -C "$GITHUB_WORKSPACE" README.md LICENSE
+            fi
+          done
 
-      - name: Upload release asset
+      - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
