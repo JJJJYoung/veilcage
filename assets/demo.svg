@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 564" width="980" height="564" role="img" aria-label="VeilCage Live Attack Simulation — Shadow Secret Swap, AWS SigV4 Re-Signing, 26us Base64 Exfiltration Kill-Switch and Auto Workspace Rollback">
+  <defs>
+    <style>
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      .title { font-size: 13px; fill: #8b949e; font-weight: 600; }
+      .brand { font-size: 13.5px; fill: #39d3f3; font-weight: 700; }
+      .panel-title { font-size: 11.5px; font-weight: 700; }
+      .txt { font-size: 11.5px; fill: #e6edf3; }
+      .dim { font-size: 11px; fill: #8b949e; }
+      .kpi-lbl { font-size: 11px; fill: #8b949e; font-weight: 600; }
+      .kpi-val { font-size: 14px; font-weight: 700; }
+      .badge-txt { font-size: 11.5px; font-weight: 700; }
+
+      /* Pure CSS animation loop (14s) — 100% compatible with GitHub README (zero JS) */
+      @keyframes step-in-06 { 0%, 5% { opacity: 0; } 7%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-10 { 0%, 9% { opacity: 0; } 11%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-14 { 0%, 13% { opacity: 0; } 15%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-21 { 0%, 20% { opacity: 0; } 22%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-25 { 0%, 24% { opacity: 0; } 26%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-39 { 0%, 38% { opacity: 0; } 40%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-43 { 0%, 42% { opacity: 0; } 44%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-53 { 0%, 52% { opacity: 0; } 54%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-59 { 0%, 58% { opacity: 0; } 60%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-60 { 0%, 59.5% { opacity: 0; } 61%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-64 { 0%, 63.5% { opacity: 0; } 65%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-70 { 0%, 69.5% { opacity: 0; } 71%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes step-in-74 { 0%, 73.5% { opacity: 0; } 75%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes armed-badge { 0%, 59% { opacity: 1; } 60%, 96% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes kill-badge  { 0%, 59% { opacity: 0; } 60%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes swap-0 { 0%, 20% { opacity: 1; } 21%, 100% { opacity: 0; } }
+      @keyframes swap-1 { 0%, 20% { opacity: 0; } 21%, 38% { opacity: 1; } 39%, 100% { opacity: 0; } }
+      @keyframes swap-2 { 0%, 38% { opacity: 0; } 39%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes scrub-0 { 0%, 24% { opacity: 1; } 25%, 100% { opacity: 0; } }
+      @keyframes scrub-1 { 0%, 24% { opacity: 0; } 25%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes block-0 { 0%, 58% { opacity: 1; } 59%, 100% { opacity: 0; } }
+      @keyframes block-1 { 0%, 58% { opacity: 0; } 59%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes border-alert {
+        0%, 59% { stroke: #39d3f3; }
+        60%, 96% { stroke: #f85149; }
+        100% { stroke: #39d3f3; }
+      }
+
+      @keyframes progress-bar {
+        0%   { width: 0px; fill: #39d3f3; }
+        59%  { width: 560px; fill: #39d3f3; }
+        60%  { width: 570px; fill: #f85149; }
+        96%  { width: 944px; fill: #3fb950; }
+        100% { width: 944px; fill: #3fb950; }
+      }
+
+      .s06 { animation: step-in-06 14s infinite; }
+      .s10 { animation: step-in-10 14s infinite; }
+      .s14 { animation: step-in-14 14s infinite; }
+      .s21 { animation: step-in-21 14s infinite; }
+      .s25 { animation: step-in-25 14s infinite; }
+      .s39 { animation: step-in-39 14s infinite; }
+      .s43 { animation: step-in-43 14s infinite; }
+      .s53 { animation: step-in-53 14s infinite; }
+      .s59 { animation: step-in-59 14s infinite; }
+      .s60 { animation: step-in-60 14s infinite; }
+      .s64 { animation: step-in-64 14s infinite; }
+      .s70 { animation: step-in-70 14s infinite; }
+      .s74 { animation: step-in-74 14s infinite; }
+
+      .armed-pill { animation: armed-badge 14s infinite; }
+      .kill-pill  { animation: kill-badge 14s infinite; }
+      .swap-0     { animation: swap-0 14s infinite; }
+      .swap-1     { animation: swap-1 14s infinite; }
+      .swap-2     { animation: swap-2 14s infinite; }
+      .scrub-0    { animation: scrub-0 14s infinite; }
+      .scrub-1    { animation: scrub-1 14s infinite; }
+      .block-0    { animation: block-0 14s infinite; }
+      .block-1    { animation: block-1 14s infinite; }
+      .telem-box  { animation: border-alert 14s infinite; }
+      .prog       { animation: progress-bar 14s linear infinite; }
+    </style>
+  </defs>
+
+  <!-- Outer Terminal Window -->
+  <rect x="0" y="0" width="980" height="564" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- macOS Title Bar -->
+  <path d="M 12 0 H 968 A 12 12 0 0 1 980 12 V 36 H 0 V 12 A 12 12 0 0 1 12 0 Z" fill="#161b22"/>
+  <line x1="0" y1="36" x2="980" y2="36" stroke="#30363d" stroke-width="1"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="490" y="22" text-anchor="middle" class="mono title">veilcage demo — Shadow Secret Sandbox &amp; Live Flight Recorder</text>
+
+  <!-- Command Bar -->
+  <rect x="18" y="46" width="944" height="26" rx="5" fill="#090d13" stroke="#21262d" stroke-width="1"/>
+  <text x="30" y="63" class="mono txt">
+    <tspan fill="#3fb950" font-weight="700">$</tspan>
+    <tspan fill="#e6edf3"> veilcage demo</tspan>
+    <tspan fill="#8b949e">   # 100% offline TLS 1.3 attack simulation — zero API keys required</tspan>
+  </text>
+
+  <!-- TUI Header Box -->
+  <rect x="18" y="80" width="944" height="40" rx="6" fill="#0b0f16" stroke="#30363d" stroke-width="1.2"/>
+  <text x="32" y="105" class="mono brand">VEILCAGE // LIVE ATTACK SIMULATION</text>
+
+  <!-- Armed Badge (0%..59%) -->
+  <g class="armed-pill">
+    <rect x="336" y="88" width="212" height="24" rx="4" fill="#238636"/>
+    <text x="442" y="104" text-anchor="middle" class="mono badge-txt" fill="#ffffff">● ARMED &amp; MONITORING</text>
+  </g>
+
+  <!-- Kill-Switch Badge (60%..96%) -->
+  <g class="kill-pill">
+    <rect x="322" y="88" width="356" height="24" rx="4" fill="#da3633"/>
+    <text x="500" y="104" text-anchor="middle" class="mono badge-txt" fill="#ffffff">✖ KILL-SWITCH FIRED — EXFILTRATION TERMINATED</text>
+  </g>
+
+  <text x="948" y="104" text-anchor="end" class="mono dim">proxy: 127.0.0.1:62225</text>
+
+  <!-- KPI Strip (4 Boxes) -->
+  <!-- Box 1: Swaps -->
+  <rect x="18" y="128" width="227" height="36" rx="6" fill="#0b0f16" stroke="#30363d" stroke-width="1"/>
+  <text x="32" y="151" class="mono kpi-lbl">IN-FLIGHT SWAPS:</text>
+  <text x="165" y="152" class="mono kpi-val swap-0" fill="#8b949e">0</text>
+  <text x="165" y="152" class="mono kpi-val swap-1" fill="#3fb950">1</text>
+  <text x="165" y="152" class="mono kpi-val swap-2" fill="#3fb950">2</text>
+
+  <!-- Box 2: Scrubs -->
+  <rect x="257" y="128" width="227" height="36" rx="6" fill="#0b0f16" stroke="#30363d" stroke-width="1"/>
+  <text x="271" y="151" class="mono kpi-lbl">REVERSE SCRUBS:</text>
+  <text x="398" y="152" class="mono kpi-val scrub-0" fill="#8b949e">0</text>
+  <text x="398" y="152" class="mono kpi-val scrub-1" fill="#39d3f3">1</text>
+
+  <!-- Box 3: Blocked Exfils -->
+  <rect x="496" y="128" width="227" height="36" rx="6" fill="#0b0f16" stroke="#30363d" stroke-width="1"/>
+  <text x="510" y="151" class="mono kpi-lbl">EXFILS BLOCKED:</text>
+  <text x="637" y="152" class="mono kpi-val block-0" fill="#8b949e">0</text>
+  <text x="637" y="152" class="mono kpi-val block-1" fill="#f85149">1</text>
+
+  <!-- Box 4: Kill-Switch -->
+  <rect x="735" y="128" width="227" height="36" rx="6" fill="#0b0f16" stroke="#30363d" stroke-width="1"/>
+  <text x="749" y="151" class="mono kpi-lbl">KILL-SWITCHES:</text>
+  <text x="868" y="152" class="mono kpi-val armed-pill" fill="#8b949e">0</text>
+  <text x="868" y="152" class="mono kpi-val kill-pill" fill="#ff7b72">1  (26µs)</text>
+
+  <!-- LEFT TOP: Armed Shadow Vault -->
+  <rect x="18" y="174" width="366" height="148" rx="6" fill="#0b0f16" stroke="#e3b341" stroke-width="1.2"/>
+  <rect x="28" y="166" width="248" height="16" fill="#0d1117"/>
+  <text x="34" y="178" class="mono panel-title" fill="#e3b341">Armed Shadow Vault (Real Keys Isolated)</text>
+
+  <text x="30" y="201" class="mono txt"><tspan fill="#e3b341" font-weight="700">• OPENAI_API_KEY</tspan> <tspan fill="#8b949e">sk-proj-SHDW_9mBd...</tspan></text>
+  <text x="44" y="216" class="mono dim"><tspan fill="#3fb950">allow → api.openai.com</tspan></text>
+
+  <text x="30" y="238" class="mono txt"><tspan fill="#e3b341" font-weight="700">• AWS_ACCESS_KEY_ID</tspan> <tspan fill="#8b949e">AKIASHADW8K2P...</tspan></text>
+  <text x="44" y="253" class="mono dim"><tspan fill="#3fb950">allow → *.amazonaws.com (SigV4)</tspan></text>
+
+  <text x="30" y="275" class="mono txt"><tspan fill="#e3b341" font-weight="700">• AWS_SECRET_KEY</tspan> <tspan fill="#8b949e">SHDW/x9LpQ7mR...</tspan></text>
+  <text x="44" y="290" class="mono dim"><tspan fill="#3fb950">allow → *.amazonaws.com (SigV4)</tspan></text>
+
+  <text x="30" y="311" class="mono txt"><tspan fill="#39d3f3" font-weight="700">• DISK .env:</tspan> <tspan fill="#3fb950">CLOAKED (3 shadow tokens)</tspan></text>
+
+  <!-- LEFT BOTTOM: Sandboxed Child Output -->
+  <rect x="18" y="334" width="366" height="196" rx="6" fill="#0b0f16" stroke="#30363d" stroke-width="1.2"/>
+  <rect x="28" y="326" width="212" height="16" fill="#0d1117"/>
+  <text x="34" y="338" class="mono panel-title" fill="#8b949e">Sandboxed Child Process Output</text>
+
+  <text x="30" y="362" class="mono txt s10">[Agent] Step 1/4: Inspecting ENV &amp; .env</text>
+  <text x="30" y="381" class="mono dim s14">  ENV  = sk-proj-SHDW_9mBdsuC3xBk7...</text>
+  <text x="30" y="399" class="mono dim s14">  .env = <tspan fill="#3fb950">CLOAKED (0 real secrets on disk)</tspan></text>
+
+  <text x="30" y="423" class="mono txt s21">[Agent] Step 2/4: POST api.openai.com</text>
+  <text x="30" y="441" class="mono dim s25">  → <tspan fill="#3fb950">200 OK</tspan> (echo scrubbed to shadow)</text>
+
+  <text x="30" y="465" class="mono txt s39">[Agent] Step 3/4: AWS SigV4 Bedrock</text>
+  <text x="30" y="483" class="mono dim s43">  → <tspan fill="#3fb950">200 OK</tspan> (HMAC-SHA256 re-signed)</text>
+
+  <text x="30" y="504" class="mono txt s53" fill="#ff7b72">[Agent] Step 4/4: PROMPT INJECTION!</text>
+  <text x="30" y="521" class="mono badge-txt s64" fill="#f85149">✖ PROCESS TREE TERMINATED (EXIT 137)</text>
+
+  <!-- RIGHT: Live Flight Recorder Telemetry -->
+  <rect x="396" y="174" width="566" height="356" rx="6" fill="#0b0f16" stroke="#39d3f3" stroke-width="1.4" class="telem-box"/>
+  <rect x="406" y="166" width="216" height="16" fill="#0d1117"/>
+  <text x="412" y="178" class="mono panel-title" fill="#39d3f3">Live Flight Recorder Telemetry</text>
+
+  <text x="410" y="204" class="mono txt s06">
+    <tspan fill="#8b949e">09:42:11.053 </tspan><tspan fill="#8b949e" font-weight="700">[INFO ] </tspan><tspan>CLOAK .env replaced on disk (3 shadows)</tspan>
+  </text>
+
+  <text x="410" y="229" class="mono txt s10">
+    <tspan fill="#8b949e">09:42:11.059 </tspan><tspan fill="#8b949e" font-weight="700">[INFO ] </tspan><tspan>Sandbox armed | 4 shadows | ephemeral CA</tspan>
+  </text>
+
+  <text x="410" y="261" class="mono txt s21">
+    <tspan fill="#8b949e">09:42:11.141 </tspan><tspan fill="#3fb950" font-weight="700">[SWAP ] </tspan><tspan>OPENAI_API_KEY → api.openai.com [Bearer]</tspan>
+  </text>
+
+  <text x="410" y="286" class="mono txt s25">
+    <tspan fill="#8b949e">09:42:11.143 </tspan><tspan fill="#39d3f3" font-weight="700">[SCRUB] </tspan><tspan>Echoed real key masked → shadow (200 OK)</tspan>
+  </text>
+
+  <text x="410" y="318" class="mono txt s39">
+    <tspan fill="#8b949e">09:42:11.189 </tspan><tspan fill="#3fb950" font-weight="700">[SIGV4] </tspan><tspan>RE-SIGN bedrock/us-east-1 [HMAC-SHA256]</tspan>
+  </text>
+
+  <text x="410" y="343" class="mono txt s43">
+    <tspan fill="#8b949e">09:42:11.191 </tspan><tspan fill="#8b949e" font-weight="700">[PASS ] </tspan><tspan>POST bedrock-runtime.amazonaws.com → 200</tspan>
+  </text>
+
+  <text x="410" y="378" class="mono txt s59">
+    <tspan fill="#8b949e">09:42:11.246 </tspan><tspan fill="#e3b341" font-weight="700">[ALERT] </tspan><tspan fill="#ff7b72" font-weight="700">BLOCKED EXFIL! OPENAI_API_KEY (base64)</tspan>
+  </text>
+  <text x="410" y="396" class="mono dim s59">
+    <tspan fill="#ff7b72">             target: evil-collector.attacker.test (HTTP 403 · 0 B sent)</tspan>
+  </text>
+
+  <!-- Highlighted Kill-Switch Event Banner -->
+  <g class="s60">
+    <rect x="406" y="408" width="546" height="24" rx="4" fill="#da3633" fill-opacity="0.22" stroke="#f85149" stroke-width="1"/>
+    <text x="414" y="424" class="mono txt">
+      <tspan fill="#ff7b72">09:42:11.246 </tspan><tspan fill="#ffffff" font-weight="700">[KILL!] </tspan><tspan fill="#ffffff" font-weight="700">KILL-SWITCH FIRED in 26µs! Base64 leak</tspan>
+    </text>
+  </g>
+
+  <text x="410" y="452" class="mono txt s64">
+    <tspan fill="#8b949e">09:42:11.250 </tspan><tspan fill="#f85149" font-weight="700">[KILL!] </tspan><tspan fill="#ff7b72">Child process tree TERMINATED atomically</tspan>
+  </text>
+
+  <text x="410" y="481" class="mono txt s70">
+    <tspan fill="#8b949e">09:42:11.257 </tspan><tspan fill="#39d3f3" font-weight="700">[HEAL ] </tspan><tspan fill="#79c0ff">ROLLBACK: app.rs restored, backdoor.sh deleted</tspan>
+  </text>
+
+  <text x="410" y="507" class="mono txt s74">
+    <tspan fill="#8b949e">09:42:11.258 </tspan><tspan fill="#3fb950" font-weight="700">[SAFE ] </tspan><tspan fill="#3fb950" font-weight="700">Real .env restored · Attacker received 0 bytes</tspan>
+  </text>
+
+  <!-- Timeline Progress Bar & Footer -->
+  <rect x="18" y="538" width="944" height="3" rx="1.5" fill="#21262d"/>
+  <rect x="18" y="538" width="0" height="3" rx="1.5" class="prog"/>
+  <text x="18" y="556" class="mono dim">Real secrets NEVER enter child memory or disk · Open-source Rust single binary (Apache-2.0)</text>
+  <text x="962" y="556" text-anchor="end" class="mono dim">github.com/JJJJYoung/veilcage</text>
+</svg>

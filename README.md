@@ -5,9 +5,15 @@
 > Never put real API keys, AWS credentials, or `.env` secrets inside your AI agent's memory or readable disk again.
 > Sandboxed processes only ever see **format-preserving shadow tokens** (`sk-proj-SHDW_...`, `AKIASHADW...`). Real secrets are swapped in-flight — including **cryptographic AWS SigV4 (`AWS4-HMAC-SHA256`) on-the-fly re-signing** — exclusively for allowlisted HTTPS hosts, echoed responses are **reverse-scrubbed**, poisoned MCP tools are stripped before the LLM sees them, and any obfuscated exfiltration triggers a **<1ms OS process-tree kill-switch + automatic workspace rollback**.
 
+[![CI](https://github.com/JJJJYoung/veilcage/actions/workflows/ci.yml/badge.svg)](https://github.com/JJJJYoung/veilcage/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/JJJJYoung/veilcage?color=brightgreen)](https://github.com/JJJJYoung/veilcage/releases/latest)
 [![Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)](#)
+[![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)](https://github.com/JJJJYoung/veilcage/releases/latest)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="VeilCage Live Attack Simulation — Shadow Secret Swap, AWS SigV4 Re-Signing, 26µs Base64 Kill-Switch & Auto Workspace Rollback" width="100%" />
+</p>
 
 ---
 
@@ -94,6 +100,15 @@ cargo run -- demo --no-tui --fast
 ---
 
 ## Quick Start
+
+### 0. Install (Prebuilt Single Binary or Cargo)
+Download a prebuilt binary for **Linux, macOS (Apple Silicon / Intel), or Windows** from [GitHub Releases](https://github.com/JJJJYoung/veilcage/releases/latest), or build from source:
+
+```bash
+git clone https://github.com/JJJJYoung/veilcage.git
+cd veilcage
+cargo build --release
+```
 
 ### 1. Initialize config
 ```bash
